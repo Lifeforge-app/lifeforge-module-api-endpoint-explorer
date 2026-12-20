@@ -1,4 +1,4 @@
-import { Box, Flex, Icon, Stack, Text } from '@lifeforge/ui'
+import { Flex, Icon, SectionHeader, Stack, Text } from '@lifeforge/ui'
 
 import type { Endpoint, EndpointGroups } from '@/types'
 
@@ -46,19 +46,7 @@ function EndpointList({
           {[...groupBySubpath(group.routes).entries()].map(
             ([subpath, routes]) => (
               <Stack key={subpath || '_'} gap="sm">
-                {subpath !== '' && (
-                  <Flex align="center" gap="sm">
-                    <Box
-                      bg="custom-500"
-                      height="1rem"
-                      r="full"
-                      width="0.25rem"
-                    />
-                    <Text color="muted" size="lg" weight="semibold">
-                      {subpath}
-                    </Text>
-                  </Flex>
-                )}
+                {subpath !== '' && <SectionHeader title={subpath} />}
                 {routes.map(endpoint => (
                   <EndpointItem
                     key={`${endpoint.method}-${endpoint.path}`}

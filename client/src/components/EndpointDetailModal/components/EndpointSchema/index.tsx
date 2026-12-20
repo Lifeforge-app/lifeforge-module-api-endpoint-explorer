@@ -1,8 +1,8 @@
 import { useModuleTranslation } from '@lifeforge/localization'
-import { Box, Card, Flex, Stack, Text, surface } from '@lifeforge/ui'
+import { Card, SectionHeader, Stack, Text, surface } from '@lifeforge/ui'
 
 import type { JSONSchema } from '@/types'
-import { STATUS_CODES, getStatusColor } from '@/utils/status'
+import { STATUS_CODES } from '@/utils/status'
 
 import { useEndpointDetail } from '../../providers/EndpointDetailProvider'
 import Section from '../Section'
@@ -60,19 +60,13 @@ function EndpointSchema() {
           </Text>
           {outputEntries.map(([status, schema]) => (
             <Stack key={status} gap="sm">
-              <Flex align="center" gap="sm">
-                <Box
-                  bg={getStatusColor(status) ?? 'muted'}
-                  height="1.25rem"
-                  r="full"
-                  width="0.25rem"
-                />
-                <Text as="code" weight="medium">
-                  {STATUS_CODES[status]
+              <SectionHeader
+                title={
+                  STATUS_CODES[status]
                     ? `${STATUS_CODES[status]} ${status}`
-                    : status}
-                </Text>
-              </Flex>
+                    : status
+                }
+              />
               {schema === true ? (
                 <Card bg={surface.light}>
                   <Text color="muted" size="base">
