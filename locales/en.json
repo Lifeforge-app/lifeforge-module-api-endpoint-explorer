@@ -13,7 +13,6 @@
   },
   "badges": {
     "auth": "Authentication required",
-    "encrypted": "End-to-end encrypted",
     "downloadable": "Returns a downloadable file",
     "media": "Accepts file uploads"
   },

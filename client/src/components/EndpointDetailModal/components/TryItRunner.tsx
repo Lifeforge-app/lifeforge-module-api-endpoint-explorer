@@ -47,18 +47,17 @@ function TryItRunner() {
     setState({ status: 'loading' })
 
     try {
+      const request = forgeAPI
+        .untyped(buildFullPath(moduleKey, endpoint.path))
+        .input(input.queryText.trim() ? JSON.parse(input.queryText) : undefined)
+
       setState({
         status: 'success',
-        data: await forgeAPI
-          .untyped(buildFullPath(moduleKey, endpoint.path))
-          .input(
-            input.queryText.trim() ? JSON.parse(input.queryText) : undefined
-          )
-          [`${isGet ? 'query' : 'mutate'}${endpoint.encrypted ? '' : 'Raw'}`](
-            !isGet && input.bodyText.trim()
-              ? JSON.parse(input.bodyText)
-              : undefined
-          )
+        data: await (isGet
+          ? request.query()
+          : request.mutate(
+              input.bodyText.trim() ? JSON.parse(input.bodyText) : undefined
+            ))
       })
     } catch (err) {
       setState({

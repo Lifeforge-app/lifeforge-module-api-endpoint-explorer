@@ -9,7 +9,6 @@ const endpointSchema = z.object({
   path: z.string(),
   description: z.string(),
   noAuth: z.boolean(),
-  encrypted: z.boolean(),
   isDownloadable: z.boolean(),
   media: z
     .record(
@@ -78,7 +77,6 @@ export const list = forge
       path,
       description: route.description,
       noAuth: route.noAuth ?? false,
-      encrypted: route.encrypted ?? false,
       isDownloadable: route.isDownloadable ?? false,
       media: (route.media as Endpoint['media']) ?? null,
       input: (route.input as Endpoint['input'] | undefined) ?? {},

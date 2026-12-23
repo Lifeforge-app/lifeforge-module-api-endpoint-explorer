@@ -19,7 +19,6 @@ export interface EndpointList_OutputOK {
       path: string;
       description: string;
       noAuth: boolean;
-      encrypted: boolean;
       isDownloadable: boolean;
       media: {
         [k: string]: {

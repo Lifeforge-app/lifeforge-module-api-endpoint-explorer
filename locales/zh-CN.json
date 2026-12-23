@@ -13,7 +13,6 @@
   },
   "badges": {
     "auth": "需要身份验证",
-    "encrypted": "端到端加密",
     "downloadable": "返回可下载文件",
     "media": "接受文件上传"
   },

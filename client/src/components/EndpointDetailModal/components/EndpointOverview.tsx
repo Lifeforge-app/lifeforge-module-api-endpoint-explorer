@@ -17,7 +17,6 @@ function EndpointOverview() {
 
   const flags = [
     !endpoint.noAuth && { icon: 'tabler:lock', label: t('badges.auth') },
-    endpoint.encrypted && { icon: 'tabler:key', label: t('badges.encrypted') },
     endpoint.isDownloadable && {
       icon: 'tabler:download',
       label: t('badges.downloadable')
