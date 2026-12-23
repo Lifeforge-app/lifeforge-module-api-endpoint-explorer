@@ -1,6 +1,7 @@
 import z from 'zod'
 
-import { ModuleRegistry, traceRouteStack } from '@lifeforge/server-utils'
+import { moduleRegistry } from '@lifeforge/module-runtime/registry'
+import { traceRouteStack } from '@lifeforge/server-utils'
 
 import forge from '../forge'
 
@@ -52,11 +53,11 @@ export const list = forge
     }
   })
   .callback(async ({ req, response }) => {
-    const modules = new Map(ModuleRegistry.list.map(m => [m.remoteId, m]))
+    const modules = new Map(moduleRegistry.list.map(m => [m.namespace, m]))
     const modulesByName = new Map(
-      ModuleRegistry.list.map(m => [
+      moduleRegistry.list.map(m => [
         m.name.replace(/^@lifeforge\//, ''),
-        m.remoteId
+        m.namespace
       ])
     )
 
@@ -86,7 +87,7 @@ export const list = forge
     const seen = new Set<string>()
 
     for (const route of traceRouteStack(req.app._router.stack)) {
-      const match = route.path.match(/^modules\/([a-f0-9]{64})(?:\/(.*))?$/)
+      const match = route.path.match(/^modules\/([a-z0-9_]+)(?:\/(.*))?$/)
 
       let moduleId = match?.[1]
       let relativePath = match ? (match[2] ?? '') : route.path
@@ -104,7 +105,7 @@ export const list = forge
         continue
       }
 
-      const key = `${module.remoteId}|${route.method}|${relativePath}`
+      const key = `${module.namespace}|${route.method}|${relativePath}`
 
       if (seen.has(key)) {
         continue
@@ -112,14 +113,14 @@ export const list = forge
 
       seen.add(key)
 
-      groups[module.remoteId] ??= {
+      groups[module.namespace] ??= {
         displayName: module.displayName,
         icon: module.icon,
         category: module.category,
         routes: []
       }
 
-      groups[module.remoteId]?.routes.push(buildEndpoint(route, relativePath))
+      groups[module.namespace]?.routes.push(buildEndpoint(route, relativePath))
     }
 
     return response.ok(groups)
